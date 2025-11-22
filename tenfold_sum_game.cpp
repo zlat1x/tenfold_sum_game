@@ -3,11 +3,13 @@
 #include <climits>
 
 namespace tenfold_sum_game {
+    constexpr long long target_multiplier = 10;
+
     game_state::game_state(long long first_value, long long second_value)
         : first(first_value),
         second(second_value),
         initial_sum(first_value + second_value),
-        target_sum(initial_sum * 10),
+        target_sum(initial_sum * target_multiplier),
         finished(false),
         winner_index(-1),
         total_moves(0) {}
@@ -184,7 +186,7 @@ namespace tenfold_sum_game {
         }
         long long initial_sum = first + second;
 
-        if (initial_sum > LLONG_MAX / 10) {
+        if (initial_sum > LLONG_MAX / target_multiplier) {
             std::cout << "wrong input\n";
             return;
         }
