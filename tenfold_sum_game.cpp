@@ -160,4 +160,70 @@ namespace tenfold_sum_game {
 
         co_return;
     }
+
+    void run_game() {
+        std::cout << "Tenfold Sum Game (lab 6, variant 13).\n";
+        std::cout << "Enter two positive integers: ";
+
+        long long first = 0;
+        long long second = 0;
+
+        if (!(std::cin >> first) || first <= 0) {
+            std::cout << "wrong input\n";
+            return;
+        }
+
+        if (!(std::cin >> second) || second <= 0) {
+            std::cout << "wrong input\n";
+            return;
+        }
+
+        if (first > LLONG_MAX - second) {
+            std::cout << "wrong input\n";
+            return;
+        }
+        long long initial_sum = first + second;
+
+        if (initial_sum > LLONG_MAX / 10) {
+            std::cout << "wrong input\n";
+            return;
+        }
+        
+        game_state state(first, second);
+
+        std::cout << "Initial numbers: [" << state.first << ", " << state.second << "]\n";
+        std::cout << "Initial sum: " << state.initial_sum
+                << ", target sum: " << state.target_sum << ".\n";
+
+        player_task player1 = make_player(state, 0);
+        player_task player2 = make_player(state, 1);
+        player_task player3 = make_player(state, 2);
+
+        while (!state.finished) {
+            if (!player1.is_done()) {
+                player1.resume();
+            }
+            if (state.finished) {
+                break;
+            }
+
+            if (!player2.is_done()) {
+                player2.resume();
+            }
+            if (state.finished) {
+                break;
+            }
+
+            if (!player3.is_done()) {
+                player3.resume();
+            }
+        }
+
+        if (state.winner_index == -1) {
+            std::cout << "Game ended without a winner.\n";
+        } else {
+            std::cout << "Winner according to main: player "
+                    << (state.winner_index + 1) << ".\n";
+        }
+    }
 }
